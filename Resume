@@ -1,0 +1,451 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Mail, 
+  Phone, 
+  Linkedin, 
+  MapPin, 
+  ExternalLink, 
+  Code, 
+  Briefcase, 
+  GraduationCap, 
+  Award, 
+  User, 
+  Menu, 
+  X,
+  ChevronRight,
+  Download,
+  Globe,
+  Cpu,
+  Palette
+} from 'lucide-react';
+
+// --- Components ---
+
+const SectionTitle = ({ title, icon: Icon }) => (
+  <div className="flex items-center gap-3 mb-8">
+    <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
+      <Icon className="w-6 h-6 text-blue-600 dark:text-blue-300" />
+    </div>
+    <h2 className="text-2xl font-bold text-gray-800 dark:text-white">{title}</h2>
+  </div>
+);
+
+const Card = ({ children, className = "" }) => (
+  <div className={`bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-gray-100 dark:border-slate-700 p-6 hover:shadow-md transition-shadow duration-300 ${className}`}>
+    {children}
+  </div>
+);
+
+const Badge = ({ children, color = "blue" }) => {
+  const colors = {
+    blue: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800",
+    green: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800",
+    purple: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800",
+    orange: "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-900/30 dark:text-orange-300 dark:border-orange-800",
+  };
+  
+  return (
+    <span className={`px-3 py-1 rounded-full text-sm font-medium border ${colors[color] || colors.blue}`}>
+      {children}
+    </span>
+  );
+};
+
+// --- Main Application ---
+
+export default function Portfolio() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Handle system theme preference
+  useEffect(() => {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setDarkMode(true);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    setDarkMode(!darkMode);
+  };
+
+  const scrollToSection = (id) => {
+    setIsMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'dark bg-slate-900' : 'bg-slate-50'}`}>
+      
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-gray-200 dark:border-slate-700">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16 items-center">
+            <div className="font-bold text-xl text-gray-800 dark:text-white tracking-tight">
+              LYK<span className="text-blue-600">.</span>
+            </div>
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex space-x-8">
+              {['About', 'Experience', 'Projects', 'Skills', 'Contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                >
+                  {item}
+                </button>
+              ))}
+              <button 
+                onClick={toggleTheme}
+                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+                aria-label="Toggle Theme"
+              >
+                {darkMode ? '☀️' : '🌙'}
+              </button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="md:hidden flex items-center gap-4">
+              <button 
+                onClick={toggleTheme}
+                className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                {darkMode ? '☀️' : '🌙'}
+              </button>
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-gray-600 dark:text-gray-300 p-2"
+              >
+                {isMenuOpen ? <X /> : <Menu />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white dark:bg-slate-800 border-t border-gray-200 dark:border-slate-700">
+            <div className="px-4 pt-2 pb-4 space-y-1">
+              {['About', 'Experience', 'Projects', 'Skills', 'Contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className="block w-full text-left px-3 py-3 text-base font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-700 rounded-md"
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </nav>
+
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+        
+        {/* Hero Section */}
+        <section id="about" className="pt-10 md:pt-20">
+          <div className="flex flex-col md:flex-row gap-12 items-center">
+            <div className="flex-1 space-y-6 text-center md:text-left">
+              <div className="space-y-2">
+                <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+                  Lau Yuan Kang
+                </h1>
+                <p className="text-xl md:text-2xl text-blue-600 dark:text-blue-400 font-medium">
+                  Aspiring AI Developer & Entrepreneur
+                </p>
+              </div>
+              
+              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-2xl">
+                A final-year Bachelor of Entrepreneurship and Innovation student passionate about bridging the gap between 
+                technology and business. Eager to leverage AI, software development, and digital marketing to create 
+                value for forward-thinking organizations.
+              </p>
+
+              <div className="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
+                <a href="mailto:yuankanglau12@gmail.com" className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-full font-medium transition-all shadow-lg shadow-blue-600/20">
+                  <Mail className="w-4 h-4" /> Contact Me
+                </a>
+                <a href="https://www.linkedin.com/in/lau-yuan-kang-454b27310" target="_blank" rel="noreferrer" className="flex items-center gap-2 px-6 py-3 bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 rounded-full font-medium transition-all">
+                  <Linkedin className="w-4 h-4 text-blue-600" /> LinkedIn
+                </a>
+              </div>
+              
+              <div className="flex flex-wrap justify-center md:justify-start gap-y-2 gap-x-6 text-sm text-gray-500 dark:text-gray-400 pt-4">
+                <div className="flex items-center gap-1">
+                  <MapPin className="w-4 h-4" /> Bangi, Selangor
+                </div>
+                <div className="flex items-center gap-1">
+                  <Phone className="w-4 h-4" /> 011-59799364
+                </div>
+              </div>
+            </div>
+
+            {/* Profile Image Placeholder / Abstract Shape */}
+            <div className="relative w-64 h-64 md:w-80 md:h-80 flex-shrink-0">
+              <div className="absolute inset-0 bg-blue-600 rounded-full opacity-10 animate-pulse"></div>
+              <div className="absolute inset-4 bg-gradient-to-tr from-blue-500 to-purple-500 rounded-full shadow-2xl flex items-center justify-center overflow-hidden border-4 border-white dark:border-slate-800">
+                 {/* You can replace this SVG with an actual <img> tag if you have a photo URL */}
+                 <User className="w-32 h-32 text-white opacity-90" />
+              </div>
+              {/* Decorative elements */}
+              <div className="absolute -right-4 top-10 bg-white dark:bg-slate-700 p-3 rounded-lg shadow-lg animate-bounce" style={{animationDuration: '3s'}}>
+                <Code className="w-6 h-6 text-blue-500" />
+              </div>
+              <div className="absolute -left-4 bottom-10 bg-white dark:bg-slate-700 p-3 rounded-lg shadow-lg animate-bounce" style={{animationDuration: '4s'}}>
+                <Cpu className="w-6 h-6 text-purple-500" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Experience Section */}
+        <section id="experience">
+          <SectionTitle title="Work Experience" icon={Briefcase} />
+          
+          <div className="space-y-6">
+            <Card>
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Freelance Software Developer</h3>
+                  <p className="text-blue-600 dark:text-blue-400 font-medium">Upwork</p>
+                </div>
+                <span className="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-slate-700 px-3 py-1 rounded-full whitespace-nowrap">
+                  Jan 2024 - Present
+                </span>
+              </div>
+              <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                <li className="flex items-start gap-2">
+                  <ChevronRight className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <span>Designed and developed custom digital solutions for international clients, combining technical innovation with business insight.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <ChevronRight className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <span>Self-taught programming skills in Python, JavaScript, and web technologies, applying them to real-world freelance projects.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <ChevronRight className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <span>Leveraged Upwork as a global digital marketplace, gaining cross-border project experience and diverse industry exposure.</span>
+                </li>
+              </ul>
+            </Card>
+
+            <Card>
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Promoter & Event Crew</h3>
+                  <p className="text-blue-600 dark:text-blue-400 font-medium">Various Brands (Nintendo, Red Bull, Harvey Norman)</p>
+                </div>
+                <span className="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-slate-700 px-3 py-1 rounded-full whitespace-nowrap">
+                  Dec 2023 - Present
+                </span>
+              </div>
+              <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                <li className="flex items-start gap-2">
+                  <ChevronRight className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <span>Supported multiple marketing and sales events for international and local brands, promoting products and engaging with customers.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <ChevronRight className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <span>Developed strong communication, teamwork, and persuasion skills in fast-paced environments.</span>
+                </li>
+              </ul>
+            </Card>
+
+            <Card>
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Pharmacy Assistant</h3>
+                  <p className="text-blue-600 dark:text-blue-400 font-medium">HTM Pharmacy Group, Ipoh</p>
+                </div>
+                <span className="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-slate-700 px-3 py-1 rounded-full whitespace-nowrap">
+                  Mar 2023 - Oct 2023
+                </span>
+              </div>
+              <ul className="space-y-2 text-gray-600 dark:text-gray-300">
+                <li className="flex items-start gap-2">
+                  <ChevronRight className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <span>Assisted in pharmacy operations, including customer service, stock management, and sales support.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <ChevronRight className="w-5 h-5 text-blue-500 mt-0.5 flex-shrink-0" />
+                  <span>Acquired foundational knowledge of medicines and retail pharmacy procedures.</span>
+                </li>
+              </ul>
+            </Card>
+          </div>
+        </section>
+
+        {/* Education Section */}
+        <section id="education">
+          <SectionTitle title="Education" icon={GraduationCap} />
+          <Card className="border-l-4 border-l-blue-500">
+            <div className="flex flex-col md:flex-row justify-between items-start mb-2">
+              <div>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">Bachelor of Entrepreneurship and Innovation with Honours</h3>
+                <p className="text-gray-600 dark:text-gray-300 text-lg">The National University of Malaysia (UKM)</p>
+              </div>
+              <div className="text-right mt-2 md:mt-0">
+                <p className="font-bold text-blue-600 dark:text-blue-400 text-xl">CGPA 3.62</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Sep 2023 - Oct 2026</p>
+              </div>
+            </div>
+          </Card>
+        </section>
+
+        {/* Projects Section */}
+        <section id="projects">
+          <SectionTitle title="Academic Projects" icon={Globe} />
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="flex flex-col h-full">
+              <div className="p-2 bg-blue-50 dark:bg-blue-900/20 w-fit rounded-lg mb-4">
+                <Globe className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">E-Commerce Website Development</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Mar 2023 - Oct 2023</p>
+              <p className="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+                Created a fully functional e-commerce website using Wix. Designed product pages, shopping cart, and online payment layout to simulate a real business platform.
+              </p>
+              <div className="flex flex-wrap gap-2 mt-auto">
+                <Badge color="purple">Wix</Badge>
+                <Badge color="blue">Web Design</Badge>
+                <Badge color="green">E-Commerce</Badge>
+              </div>
+            </Card>
+
+            <Card className="flex flex-col h-full">
+              <div className="p-2 bg-orange-50 dark:bg-orange-900/20 w-fit rounded-lg mb-4">
+                <Palette className="w-6 h-6 text-orange-600 dark:text-orange-400" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">3D Prototype Design</h3>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Innovation Project</p>
+              <p className="text-gray-600 dark:text-gray-300 mb-4 flex-grow">
+                Created a product prototype using Blender to visualize design concepts. Applied 3D modeling and rendering techniques to present realistic product visuals.
+              </p>
+              <div className="flex flex-wrap gap-2 mt-auto">
+                <Badge color="orange">Blender</Badge>
+                <Badge color="blue">3D Modeling</Badge>
+                <Badge color="purple">Design Thinking</Badge>
+              </div>
+            </Card>
+          </div>
+        </section>
+
+        {/* Skills & Certifications */}
+        <section id="skills">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            {/* Technical Skills */}
+            <div>
+              <SectionTitle title="Technical Skills" icon={Code} />
+              <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-slate-700">
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-gray-700 dark:text-gray-200 mb-2">Programming & Web</h4>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge>Python</Badge>
+                      <Badge>Java</Badge>
+                      <Badge>JavaScript</Badge>
+                      <Badge>Web Technologies</Badge>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-semibold text-gray-700 dark:text-gray-200 mb-2">Tools & Design</h4>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge color="purple">Figma</Badge>
+                      <Badge color="purple">Canva</Badge>
+                      <Badge color="purple">Blender</Badge>
+                      <Badge color="purple">CapCut</Badge>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-gray-700 dark:text-gray-200 mb-2">Software & Analysis</h4>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge color="green">Microsoft 365</Badge>
+                      <Badge color="green">SPSS Statistics</Badge>
+                      <Badge color="green">AI Software</Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Certifications & Languages */}
+            <div className="flex flex-col gap-8">
+              <div>
+                <SectionTitle title="Certifications" icon={Award} />
+                <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-slate-700 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <Award className="w-5 h-5 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 dark:text-gray-200">Google Project Management</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Award className="w-5 h-5 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 dark:text-gray-200">J.P Morgan Software Engineering Job Simulation</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Award className="w-5 h-5 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 dark:text-gray-200">Fundamentals of ML and AI</span>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Award className="w-5 h-5 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-gray-700 dark:text-gray-200">National AI Student Challenge 2025 - AWS Regional</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+                  <Globe className="w-5 h-5 text-blue-600" /> Languages
+                </h3>
+                <div className="flex flex-wrap gap-3">
+                  <span className="px-4 py-2 bg-gray-100 dark:bg-slate-700 rounded-lg text-gray-700 dark:text-gray-200">Mandarin (Native)</span>
+                  <span className="px-4 py-2 bg-gray-100 dark:bg-slate-700 rounded-lg text-gray-700 dark:text-gray-200">English (Intermediate)</span>
+                  <span className="px-4 py-2 bg-gray-100 dark:bg-slate-700 rounded-lg text-gray-700 dark:text-gray-200">Malay (Intermediate)</span>
+                  <span className="px-4 py-2 bg-gray-100 dark:bg-slate-700 rounded-lg text-gray-700 dark:text-gray-200">Japanese (Basic)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact / Footer */}
+        <section id="contact" className="pb-20">
+          <div className="bg-blue-600 dark:bg-blue-900 rounded-2xl p-8 md:p-12 text-center shadow-xl">
+            <h2 className="text-3xl font-bold text-white mb-6">Ready to Collaborate?</h2>
+            <p className="text-blue-100 mb-8 max-w-2xl mx-auto">
+              I am always open to discussing new projects, creative ideas or opportunities to be part of your visions.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <a 
+                href="mailto:yuankanglau12@gmail.com"
+                className="inline-flex items-center justify-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-full font-bold hover:bg-blue-50 transition-colors"
+              >
+                <Mail className="w-5 h-5" /> Send Email
+              </a>
+              <a 
+                href="https://www.linkedin.com/in/lau-yuan-kang-454b27310" 
+                target="_blank" 
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-blue-700 dark:bg-blue-800 text-white px-8 py-4 rounded-full font-bold hover:bg-blue-800 dark:hover:bg-blue-700 transition-colors border border-blue-500"
+              >
+                <Linkedin className="w-5 h-5" /> LinkedIn Profile
+              </a>
+            </div>
+          </div>
+          
+          <div className="mt-12 text-center text-gray-500 dark:text-gray-400 text-sm">
+            <p>© {new Date().getFullYear()} Lau Yuan Kang. All rights reserved.</p>
+            <p className="mt-2">Reference: Dr. Nurul Atasha Jamaludin (nurulatasha@ukm.edu.my)</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  );
+}
